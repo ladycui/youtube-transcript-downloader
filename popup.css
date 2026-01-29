@@ -16,20 +16,42 @@ body {
 }
 
 h1 {
-  font-size: 1.4em;
-  text-align: center;
-  margin-bottom: 4px;
+  font-size: 1.2em;
   background: linear-gradient(90deg, #ff6b6b, #feca57);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.subtitle {
-  text-align: center;
-  font-size: 0.75em;
-  color: #888;
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 16px;
+}
+
+.lang-select {
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  background: #1a1a2e;
+  color: #aaa;
+  font-size: 0.75em;
+  cursor: pointer;
+}
+
+.lang-select option {
+  background: #1a1a2e;
+  color: #eee;
+}
+
+.lang-select:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.lang-select:focus {
+  outline: none;
+  border-color: #feca57;
 }
 
 .status {
@@ -51,6 +73,27 @@ h1 {
 .status.error {
   background: rgba(255, 107, 107, 0.15);
   border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+.status.loading {
+  background: rgba(254, 202, 87, 0.15);
+  border: 1px solid rgba(254, 202, 87, 0.3);
+}
+
+.status.loading .status-icon {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
 }
 
 .status-icon {
@@ -77,16 +120,20 @@ h1 {
   padding: 10px 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #eee;
+  background: #1a1a2e;
+  color: #ccc;
   font-size: 0.9em;
   cursor: pointer;
   transition: all 0.2s;
 }
 
+.format-selector select option {
+  background: #1a1a2e;
+  color: #eee;
+}
+
 .format-selector select:hover {
   border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.08);
 }
 
 .format-selector select:focus {
@@ -191,4 +238,20 @@ h1 {
 
 .instructions strong {
   color: #eee;
+}
+
+.footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.75em;
+}
+
+.footer a {
+  color: #888;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer a:hover {
+  color: #feca57;
 }

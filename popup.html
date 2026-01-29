@@ -1,56 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YouTube Transcript Downloader</title>
   <link rel="stylesheet" href="popup.css">
 </head>
+
 <body>
   <div class="container">
-    <h1>📝 字幕下载器</h1>
-    <p class="subtitle">YouTube Transcript Downloader</p>
-    
+    <div class="header-row">
+      <h1>📝 <span data-i18n="title">Transcript Downloader</span></h1>
+      <select id="langSelect" class="lang-select">
+        <option value="en">EN</option>
+        <option value="zh">中文</option>
+        <option value="es">ES</option>
+        <option value="fr">FR</option>
+        <option value="de">DE</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="pt">PT</option>
+        <option value="ru">RU</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+
     <div class="status" id="status">
       <span class="status-icon">⏳</span>
-      <span class="status-text">检测中...</span>
+      <span class="status-text" data-i18n="detecting">Detecting...</span>
     </div>
 
     <div class="format-selector">
-      <label for="format">下载格式:</label>
+      <label for="format" data-i18n="format">Download format:</label>
       <select id="format">
-        <option value="txt">纯文本 (.txt)</option>
-        <option value="srt">SRT字幕 (.srt)</option>
-        <option value="json">JSON (.json)</option>
+        <option value="txt" data-i18n="formatTxt">Plain Text (.txt)</option>
+        <option value="srt" data-i18n="formatSrt">SRT Subtitle (.srt)</option>
+        <option value="json" data-i18n="formatJson">JSON (.json)</option>
       </select>
     </div>
 
     <div class="options">
       <label class="checkbox-label">
         <input type="checkbox" id="includeTimestamps" checked>
-        <span>包含时间戳</span>
+        <span data-i18n="includeTimestamps">Include timestamps</span>
       </label>
     </div>
 
     <button id="downloadBtn" class="download-btn" disabled>
       <span class="btn-icon">⬇️</span>
-      <span class="btn-text">下载字幕</span>
+      <span class="btn-text" data-i18n="download">Download Transcript</span>
     </button>
 
     <div class="message" id="message"></div>
-    
+
     <div class="instructions">
-      <h3>使用说明:</h3>
+      <h3 data-i18n="instructionsTitle">How to use:</h3>
       <ol>
-        <li>打开YouTube视频页面</li>
-        <li>点击视频描述区的 <strong>"...更多"</strong></li>
-        <li>点击 <strong>"显示转录稿"</strong> 按钮</li>
-        <li>等待字幕面板加载完成</li>
-        <li>点击上方的下载按钮</li>
+        <li data-i18n="step1">Open a YouTube video page</li>
+        <li data-i18n="step2">Click this extension icon</li>
+        <li data-i18n="step3">Wait for transcript to load</li>
+        <li data-i18n="step4">Click download button</li>
       </ol>
+    </div>
+
+    <div class="footer">
+      <a href="https://github.com/ladycui" target="_blank">@ladycui</a>
     </div>
   </div>
 
   <script src="popup.js"></script>
 </body>
+
 </html>
