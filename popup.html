@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Transcript Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📝 字幕下载器</h1>
+    <p class="subtitle">YouTube Transcript Downloader</p>
+    
+    <div class="status" id="status">
+      <span class="status-icon">⏳</span>
+      <span class="status-text">检测中...</span>
+    </div>
+
+    <div class="format-selector">
+      <label for="format">下载格式:</label>
+      <select id="format">
+        <option value="txt">纯文本 (.txt)</option>
+        <option value="srt">SRT字幕 (.srt)</option>
+        <option value="json">JSON (.json)</option>
+      </select>
+    </div>
+
+    <div class="options">
+      <label class="checkbox-label">
+        <input type="checkbox" id="includeTimestamps" checked>
+        <span>包含时间戳</span>
+      </label>
+    </div>
+
+    <button id="downloadBtn" class="download-btn" disabled>
+      <span class="btn-icon">⬇️</span>
+      <span class="btn-text">下载字幕</span>
+    </button>
+
+    <div class="message" id="message"></div>
+    
+    <div class="instructions">
+      <h3>使用说明:</h3>
+      <ol>
+        <li>打开YouTube视频页面</li>
+        <li>点击视频描述区的 <strong>"...更多"</strong></li>
+        <li>点击 <strong>"显示转录稿"</strong> 按钮</li>
+        <li>等待字幕面板加载完成</li>
+        <li>点击上方的下载按钮</li>
+      </ol>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
